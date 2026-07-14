@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CALDAPAY — Perfil de mi Tienda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --orange:      #f97316;
+      --orange-deep: #ea6a0a;
+      --orange-lite: #fff7ed;
+      --orange-pale: #ffedd5;
+      --red:         #ef4444;
+      --success:     #10b981;
+      --white:       #ffffff;
+      --g50:  #f9fafb; --g100: #f3f4f6; --g200: #e5e7eb; --g300: #d1d5db;
+      --g400: #9ca3af; --g500: #6b7280; --g600: #4b5563; --g700: #374151;
+      --g800: #1f2937; --g900: #111827;
+      --grad: linear-gradient(135deg, #f97316, #ef4444);
+      --sh-sm: 0 1px 3px rgba(0,0,0,.07);
+      --sh-md: 0 4px 16px rgba(0,0,0,.08);
+      --sh-orange: 0 8px 24px rgba(249,115,22,.30);
+      --font-head: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --r-sm: 8px; --r-md: 14px; --r-lg: 20px; --r-xl: 28px; --r-full: 9999px;
+      --t: .25s ease;
+      --sidebar-w: 252px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-body); background: #fdf6ef; color: var(--g800); min-height: 100vh; display: flex; overflow-x: hidden; }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; border: none; background: none; cursor: pointer; }
+
+    .page-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background: radial-gradient(ellipse 70% 55% at 85% 10%, rgba(249,115,22,.07) 0%, transparent 60%),
+                  radial-gradient(ellipse 55% 45% at 10% 80%, rgba(251,191,36,.05) 0%, transparent 55%); }
+
+    /* SIDEBAR (idéntico a products.html) */
+    .sidebar { width: var(--sidebar-w); background: var(--white); border-right: 1.5px solid var(--g200); display: flex; flex-direction: column; padding: 1.75rem 1.25rem; position: fixed; height: 100vh; z-index: 100; box-shadow: var(--sh-md); }
+    .sidebar-brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-head); font-size: 1.3rem; font-weight: 800; letter-spacing: -.03em; color: var(--g900); margin-bottom: 2.25rem; padding: 0 .25rem; }
+    .sidebar-brand em { font-style: normal; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .sidebar-section-label { font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--g400); padding: 0 .75rem; margin-bottom: .5rem; margin-top: 1.25rem; }
+    .sidebar-menu { list-style: none; display: flex; flex-direction: column; gap: 2px; flex-grow: 1; }
+    .sidebar-menu a { display: flex; align-items: center; gap: .85rem; padding: .75rem .85rem; border-radius: var(--r-md); font-size: .9rem; font-weight: 600; color: var(--g500); transition: var(--t); position: relative; }
+    .sidebar-menu a .menu-icon { width: 32px; height: 32px; border-radius: var(--r-sm); display: flex; align-items: center; justify-content: center; font-size: 1rem; background: var(--g100); transition: var(--t); flex-shrink: 0; }
+    .sidebar-menu a:hover { color: var(--g800); background: var(--g50); }
+    .sidebar-menu a:hover .menu-icon { background: var(--orange-pale); }
+    .sidebar-menu li.active a { color: var(--orange-deep); background: var(--orange-lite); }
+    .sidebar-menu li.active a .menu-icon { background: var(--orange-pale); }
+    .sidebar-menu li.active a::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 3px; height: 60%; background: var(--orange); border-radius: 0 var(--r-full) var(--r-full) 0; }
+    .sidebar-user { margin-top: auto; padding: .9rem; border-radius: var(--r-lg); background: var(--g50); border: 1.5px solid var(--g200); display: flex; align-items: center; gap: .75rem; }
+    .user-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--grad); display: flex; align-items: center; justify-content: center; font-family: var(--font-head); font-size: .9rem; font-weight: 800; color: #fff; flex-shrink: 0; overflow: hidden; }
+    .user-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .user-info { flex: 1; overflow: hidden; }
+    .user-info strong { display: block; font-size: .85rem; font-weight: 700; color: var(--g800); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .user-info span { font-size: .72rem; color: var(--g400); }
+    .btn-logout { display: flex; align-items: center; gap: .75rem; padding: .75rem .85rem; border-radius: var(--r-md); font-size: .9rem; font-weight: 600; color: var(--red); width: 100%; transition: var(--t); margin-top: .25rem; }
+    .btn-logout .menu-icon { background: rgba(239,68,68,.08); }
+    .btn-logout:hover { background: rgba(239,68,68,.07); }
+
+    .main { margin-left: var(--sidebar-w); flex-grow: 1; position: relative; z-index: 1; padding: 2.25rem 2.5rem; max-width: 900px; }
+
+    .main-topbar { margin-bottom: 1.75rem; }
+    .main-topbar h1 { font-family: var(--font-head); font-size: 1.6rem; font-weight: 800; letter-spacing: -.02em; color: var(--g900); }
+    .main-topbar p { font-size: .88rem; color: var(--g500); margin-top: .2rem; }
+
+    /* PORTADA + LOGO */
+    .cover-card { background: var(--white); border: 1.5px solid var(--g200); border-radius: var(--r-lg); overflow: visible; box-shadow: var(--sh-sm); margin-bottom: 2.5rem; }
+    .cover-frame { position: relative; height: 220px; border-radius: var(--r-lg) var(--r-lg) 0 0; overflow: hidden; background: linear-gradient(135deg, var(--orange-pale), var(--orange-lite)); cursor: pointer; }
+    .cover-frame img { width: 100%; height: 100%; object-fit: cover; display: none; }
+    .cover-placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4rem; color: var(--orange-deep); }
+    .cover-placeholder span.icon { font-size: 2rem; }
+    .cover-placeholder span.txt { font-size: .82rem; font-weight: 700; }
+    .cover-overlay { position: absolute; inset: 0; background: rgba(17,24,39,.45); display: flex; align-items: center; justify-content: center; opacity: 0; transition: var(--t); color: #fff; font-size: .85rem; font-weight: 700; gap: 8px; }
+    .cover-frame:hover .cover-overlay { opacity: 1; }
+    .cover-frame input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+    .cover-bottom { padding: 0 1.75rem 1.75rem; display: flex; align-items: flex-end; gap: 1.25rem; }
+    .logo-frame { position: relative; width: 108px; height: 108px; border-radius: 50%; border: 5px solid var(--white); background: var(--g100); margin-top: -54px; box-shadow: var(--sh-md); flex-shrink: 0; cursor: pointer; overflow: hidden; }
+    .logo-frame img { width: 100%; height: 100%; object-fit: cover; display: none; }
+    .logo-placeholder { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; background: var(--grad); color: #fff; }
+    .logo-overlay { position: absolute; inset: 0; background: rgba(17,24,39,.5); display: flex; align-items: center; justify-content: center; opacity: 0; transition: var(--t); color: #fff; font-size: 1.1rem; }
+    .logo-frame:hover .logo-overlay { opacity: 1; }
+    .logo-frame input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+    .cover-info { padding-top: .5rem; }
+    .cover-info h2 { font-family: var(--font-head); font-size: 1.25rem; font-weight: 800; color: var(--g900); }
+    .cover-info p { font-size: .8rem; color: var(--g500); margin-top: .15rem; }
+
+    /* FORM */
+    .panel { background: var(--white); border: 1.5px solid var(--g200); border-radius: var(--r-lg); padding: 1.75rem; box-shadow: var(--sh-sm); }
+    .panel h3 { font-family: var(--font-head); font-size: 1.05rem; font-weight: 700; color: var(--g900); margin-bottom: 1.25rem; }
+    
+    /* Estilo para el nuevo subtítulo divisorio */
+    .panel h4 { font-family: var(--font-head); font-size: 1.05rem; font-weight: 700; color: var(--g900); grid-column: 1 / -1; margin-top: 1.25rem; margin-bottom: 0.5rem; border-top: 1.5px solid var(--g100); padding-top: 1.5rem; }
+    
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-field { display: flex; flex-direction: column; gap: 6px; }
+    .form-field.full { grid-column: 1/-1; }
+    .form-field label { font-size: .8rem; font-weight: 700; color: var(--g600); }
+    .form-field input, .form-field select, .form-field textarea {
+      padding: 10px 13px; background: var(--white); border: 1.5px solid var(--g200);
+      border-radius: var(--r-md); font-size: .88rem; color: var(--g800); outline: none; transition: var(--t);
+    }
+    .form-field textarea { resize: vertical; min-height: 90px; }
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(249,115,22,.1); }
+
+    .form-actions { display: flex; gap: .75rem; margin-top: 1.75rem; justify-content: flex-end; align-items: center; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--grad); color: #fff; padding: 11px 22px; border-radius: var(--r-full); font-size: .88rem; font-weight: 700; box-shadow: var(--sh-orange); transition: var(--t); }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 32px rgba(249,115,22,.4); }
+    .btn-primary:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+    .btn-ghost { display: inline-flex; align-items: center; gap: 8px; color: var(--orange-deep); font-size: .85rem; font-weight: 700; padding: 11px 8px; transition: var(--t); }
+    .btn-ghost:hover { opacity: .7; }
+
+    .toast-container { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%); z-index: 3000; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+    .toast { display: flex; align-items: center; gap: 10px; padding: 13px 24px; border-radius: var(--r-full); font-size: .85rem; font-weight: 700; color: #fff; box-shadow: 0 10px 40px rgba(0,0,0,.2); opacity: 0; transform: translateY(12px); transition: opacity .3s ease, transform .3s ease; white-space: nowrap; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast-success { background: linear-gradient(135deg, #22c55e, #16a34a); }
+    .toast-error   { background: linear-gradient(135deg, #ef4444, #dc2626); }
+    .toast-info    { background: var(--grad); }
+
+    @media (max-width: 900px) {
+      .sidebar { transform: translateX(-100%); }
+      .main { margin-left: 0; padding: 1.5rem; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-bg" aria-hidden="true"></div>
+
+<nav class="sidebar" id="sidebar">
+  <a href="dashboard.html" class="sidebar-brand">
+    <svg width="30" height="30" viewBox="0 0 36 36" fill="none">
+      <rect width="36" height="36" rx="10" fill="url(#sbG)"/>
+      <path d="M9 18.5L14.5 24L27 12" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <defs><linearGradient id="sbG" x1="0" y1="0" x2="36" y2="36"><stop stop-color="#f97316"/><stop offset="1" stop-color="#ef4444"/></linearGradient></defs>
+    </svg>
+    <span>Calda<em>Pay</em></span>
+  </a>
+
+  <span class="sidebar-section-label">Principal</span>
+  <ul class="sidebar-menu">
+    <li><a href="dashboard.html"><span class="menu-icon">📊</span><span>Resumen</span></a></li>
+    <li><a href="products.html"><span class="menu-icon">📦</span><span>Productos</span></a></li>
+    <li><a href="inventory.html"><span class="menu-icon">🗃️</span><span>Inventario</span></a></li>
+    <li><a href="sales.html"><span class="menu-icon">💼</span><span>Ventas</span></a></li>
+    <li><a href="orders.html"><span class="menu-icon">🛵</span><span>Pedidos</span></a></li>
+    <li><a href="reports.html"><span class="menu-icon">📈</span><span>Reportes</span></a></li>
+  </ul>
+
+  <span class="sidebar-section-label">Cuenta</span>
+  <ul class="sidebar-menu">
+    <li class="active"><a href="store-profile.html"><span class="menu-icon">🏪</span><span>Mi Tienda</span></a></li>
+    <li><a href="#"><span class="menu-icon">⚙️</span><span>Configuración</span></a></li>
+  </ul>
+
+  <div class="sidebar-user">
+    <div class="user-avatar" id="userAvatarInitial">C</div>
+    <div class="user-info">
+      <strong id="sidebarUserName">Cargando...</strong>
+      <span>Comerciante</span>
+    </div>
+  </div>
+  <button class="btn-logout" id="btnLogout">
+    <span class="menu-icon">🚪</span><span>Cerrar Sesión</span>
+  </button>
+</nav>
+
+<main class="main">
+  <header class="main-topbar">
+    <h1>Perfil de mi Tienda</h1>
+    <p>Así es como te verán tus clientes en CALDAPAY.</p>
+  </header>
+
+  <div class="cover-card">
+    <div class="cover-frame" id="coverFrame">
+      <img id="coverImg" alt="Portada" />
+      <div class="cover-placeholder" id="coverPlaceholder">
+        <span class="icon">🖼️</span>
+        <span class="txt">Subir foto de portada</span>
+      </div>
+      <div class="cover-overlay">📤 Cambiar portada</div>
+      <input type="file" id="coverInput" accept="image/*" />
+    </div>
+
+    <div class="cover-bottom">
+      <div class="logo-frame" id="logoFrame">
+        <img id="logoImg" alt="Logo" />
+        <div class="logo-placeholder" id="logoPlaceholder">🏪</div>
+        <div class="logo-overlay">📷</div>
+        <input type="file" id="logoInput" accept="image/*" />
+      </div>
+      <div class="cover-info">
+        <h2 id="coverStoreName">Mi Tienda</h2>
+        <p>Toca la portada o el logo para cambiarlos</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Información de la tienda</h3>
+    <form id="storeForm">
+      <div class="form-grid">
+        <div class="form-field full">
+          <label>Nombre de la tienda *</label>
+          <input type="text" id="storeName" placeholder="Ej. Panadería Doña Carmen" required />
+        </div>
+
+        <div class="form-field full">
+          <label>Descripción</label>
+          <textarea id="storeDesc" placeholder="Cuéntale a tus clientes qué vendes..."></textarea>
+        </div>
+
+        <div class="form-field">
+          <label>Categoría</label>
+          <select id="storeCategory">
+            <option value="">Seleccionar...</option>
+            <option value="comida">🍔 Comida</option>
+            <option value="moda">👗 Moda</option>
+            <option value="tech">💻 Tecnología</option>
+            <option value="salud">🌿 Salud</option>
+            <option value="hogar">🏠 Hogar</option>
+            <option value="belleza">💄 Belleza</option>
+            <option value="otro">📦 Otro</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label>Ciudad</label>
+          <input type="text" id="storeCity" placeholder="Ej. Manizales" />
+        </div>
+
+        <div class="form-field">
+          <label>Teléfono de contacto</label>
+          <input type="text" id="storePhone" placeholder="Ej. 3001234567" />
+        </div>
+
+        <!-- ========================================== -->
+        <!-- AQUÍ EMPIEZA LA MODIFICACIÓN QUE TE DIJE -->
+        <!-- ========================================== -->
+        <h4>Información Fiscal y Bancaria</h4>
+
+        <div class="form-field full">
+          <label>RIF (Registro de Información Fiscal) *</label>
+          <input type="text" id="storeRif" placeholder="Ej. J-12345678-9" required />
+        </div>
+
+        <div class="form-field">
+          <label>Banco</label>
+          <input type="text" id="storeBankName" placeholder="Ej. Banco de Venezuela" />
+        </div>
+
+        <div class="form-field">
+          <label>Número de Cuenta</label>
+          <input type="text" id="storeBankAccount" placeholder="20 dígitos bancarios" maxlength="20" />
+        </div>
+        <!-- ========================================== -->
+        <!-- AQUÍ TERMINA LA MODIFICACIÓN -->
+        <!-- ========================================== -->
+
+      </div>
+
+      <div class="form-actions">
+        <a href="products.html" class="btn-ghost">Continuar a productos →</a>
+        <button type="submit" class="btn-primary" id="saveBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          Guardar cambios
+        </button>
+      </div>
+    </form>
+  </div>
+</main>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="store-profile.js"></script>
+</body>
+</html>

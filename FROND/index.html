@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CALDAPAY — Compra, vende y recibe donde estés</title>
+  <meta name="description" content="El ecosistema digital que conecta comercios, clientes y repartidores en Venezuela." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- PROGRESS BAR -->
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- ============================================
+       NAVBAR
+  ============================================ -->
+  <header class="navbar" id="navbar">
+    <nav class="nav-container">
+      <a href="#inicio" class="nav-logo">
+        <div class="logo-mark">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+            <rect width="36" height="36" rx="10" fill="url(#logoGrad)"/>
+            <path d="M9 18.5L14.5 24L27 12" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="36" y2="36">
+                <stop stop-color="#f97316"/>
+                <stop offset="1" stop-color="#ef4444"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-wordmark">Cal<em>Pay</em></span>
+      </a>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#inicio" class="nav-link active">Inicio</a></li>
+        <li><a href="#servicios" class="nav-link">Servicios</a></li>
+        <li><a href="#como-funciona" class="nav-link">Cómofunciona</a></li>
+        <li><a href="#beneficios" class="nav-link">Beneficios</a></li>
+        <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
+        <li><a href="#contacto" class="nav-link">Contacto</a></li>
+      </ul>
+
+      <div class="nav-actions" id="navActions">
+        <a href="auth.html" class="btn-ghost">Iniciar Sesión</a>
+        <a href="auth.html#crear" class="btn-fire">Registrarse gratis</a>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ============================================
+       HERO
+  ============================================ -->
+  <section class="hero" id="inicio">
+
+    <!-- Fondo limpio sin cuadrícula -->
+    <div class="hero-bg">
+      <div class="bg-mesh"></div>
+      <div class="bg-orb orb-1"></div>
+      <div class="bg-orb orb-2"></div>
+      <div class="bg-orb orb-3"></div>
+      <!-- SIN bg-grid / cuadrícula -->
+    </div>
+
+    <div class="hero-inner">
+
+      <!-- LEFT: TEXT -->
+      <div class="hero-text" id="heroText">
+        <div class="hero-pill">
+          <span class="pill-dot"></span>
+          Plataforma en lanzamiento · Venezuela 🇻🇪
+        </div>
+
+        <h1 class="hero-h1">
+          El ecosistema<br/>
+          digital que
+          <span class="h1-dynamic-wrap">
+            <span class="h1-word" id="heroWord">impulsa</span>
+            <svg class="h1-underline" viewBox="0 0 220 14" preserveAspectRatio="none">
+              <path class="underline-path" d="M4 10 Q55 4 110 8 Q165 12 216 6" stroke="url(#uGrad)" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="uGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#f97316"/>
+                  <stop offset="100%" stop-color="#ef4444"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </span><br/>
+          <span class="h1-sub-word" id="heroSubWord">negocios</span>
+        </h1>
+        <p class="hero-sub">
+          <span class="highlight-text">Compra</span> lo que necesites,
+          <span class="highlight-text">vende</span> sin límites y
+          <span class="highlight-text">recibe</span> donde estés — todo en un solo lugar diseñado para Venezuela.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="auth.html#crear" class="cta-primary">
+            <span>Quiero vender</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#servicios" class="cta-secondary">
+            <span>Explorar servicios</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          </a>
+        </div>
+
+        <div class="hero-proof">
+          <div class="proof-avatars">
+            <div class="av">👩‍🍳</div>
+            <div class="av">👨‍💼</div>
+            <div class="av">👗</div>
+            <div class="av">🛵</div>
+          </div>
+          <div class="proof-text">
+            <strong>+1,200 comercios</strong> ya están vendiendo<br/>
+            <span>Únete a la comunidad CALDAPAY</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: PHONE -->
+      <div class="hero-phone-scene" id="phoneScene">
+        <div class="phone-glow-ring ring-1"></div>
+        <div class="phone-glow-ring ring-2"></div>
+        <div class="phone-glow-ring ring-3"></div>
+
+        <!-- Floating cards -->
+        <div class="float-card fc-1">
+          <div class="fc-icon">🛍️</div>
+          <div class="fc-info">
+            <strong>Nuevo pedido</strong>
+            <span>Pizza Napoli · Bs 12.50</span>
+          </div>
+          <div class="fc-badge new">NUEVO</div>
+        </div>
+
+        <div class="float-card fc-2">
+          <div class="fc-icon">📦</div>
+          <div class="fc-info">
+            <strong>Entrega confirmada</strong>
+            <span>ETA: 8 min · GPS activo</span>
+          </div>
+          <div class="fc-dot"></div>
+        </div>
+
+        <div class="float-card fc-3">
+          <div class="fc-rating">
+            <span>⭐⭐⭐⭐⭐</span>
+            <strong>4.9 / 5</strong>
+          </div>
+          <span class="fc-label">Satisfacción total</span>
+        </div>
+
+        <div class="float-card fc-4">
+          <div class="fc-chart">
+            <div class="chart-bar" style="--h:40%"></div>
+            <div class="chart-bar" style="--h:65%"></div>
+            <div class="chart-bar" style="--h:50%"></div>
+            <div class="chart-bar" style="--h:90%"></div>
+            <div class="chart-bar" style="--h:72%"></div>
+          </div>
+          <span>+340% ventas 📈</span>
+        </div>
+
+        <!-- PHONE -->
+        <div class="phone-wrap" id="phoneWrap">
+          <div class="phone-device">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="app-screen">
+                <div class="app-bar">
+                  <div class="app-bar-left">
+                    <div class="app-logo-sm">CP</div>
+                    <div>
+                      <b>CaldaPay</b>
+                      <span>Bienvenido 👋</span>
+                    </div>
+                  </div>
+                  <div class="app-notif">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                    <span class="notif-badge">3</span>
+                  </div>
+                </div>
+
+                <div class="app-search-box">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <span>Buscar productos, tiendas…</span>
+                </div>
+
+                <div class="app-hero-banner">
+                  <div class="banner-content">
+                    <span class="banner-tag">🔥 Oferta</span>
+                    <p>20% OFF primera compra</p>
+                    <button>Reclamar</button>
+                  </div>
+                  <div class="banner-art">🍕</div>
+                </div>
+
+                <div class="app-categories">
+                  <div class="cat cat-active">🍔<span>Comida</span></div>
+                  <div class="cat">👗<span>Moda</span></div>
+                  <div class="cat">💻<span>Tech</span></div>
+                  <div class="cat">🌿<span>Salud</span></div>
+                  <div class="cat">📦<span>Más</span></div>
+                </div>
+
+                <div class="app-section-title">Cerca de ti</div>
+                <div class="app-stores-row">
+                  <div class="app-store-card">
+                    <div class="asc-img s-food">🍕</div>
+                    <div class="asc-info">
+                      <b>Pizza Roma</b>
+                      <span>⭐4.8 · 15min</span>
+                    </div>
+                  </div>
+                  <div class="app-store-card">
+                    <div class="asc-img s-fashion">👟</div>
+                    <div class="asc-info">
+                      <b>ZapShop</b>
+                      <span>⭐4.6 · Online</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="app-section-title">Tu pedido activo</div>
+                <div class="app-order-track">
+                  <div class="track-moto">🛵</div>
+                  <div class="track-info">
+                    <b>En camino</b>
+                    <div class="track-bar">
+                      <div class="track-fill"></div>
+                    </div>
+                    <span>Llega en ~8 min</span>
+                  </div>
+                  <div class="track-map">📍</div>
+                </div>
+              </div>
+            </div>
+            <div class="phone-chin"></div>
+          </div>
+          <div class="phone-reflection"></div>
+          <div class="phone-shadow"></div>
+        </div>
+      </div>
+    </div>
+    
+  </section>
+
+ 
+<!-- Wrapper que contiene moto encima de stats -->
+<div class="stats-band-wrap">
+
+  <!-- MOTO que cruza sobre la banda -->
+  <div class="moto-lane" aria-hidden="true">
+    <div class="moto-rider" id="motoRider">
+      <div class="moto-svg">
+        <img
+          src="https://i.postimg.cc/dtpmf3xT/Chat-GPT-Image-17-jun-2026-07-36-20-a-m-(1).png"
+          alt="Delivery Rider"
+          class="moto-img"
+        >
+      </div>
+      <div class="moto-exhaust">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </div>
+
+
+
+
+    <!-- Stats band -->
+    <div class="stats-band">
+      <div class="stats-inner">
+        <div class="stat-item" data-val="1200" data-suffix="+">
+          <span class="stat-num">0+</span>
+          <p>Comercios activos</p>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat-item" data-val="45000" data-suffix="+">
+          <span class="stat-num">0+</span>
+          <p>Productos publicados</p>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat-item" data-val="8900" data-suffix="+">
+          <span class="stat-num">0+</span>
+          <p>Entregas realizadas</p>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat-item" data-val="32000" data-suffix="+">
+          <span class="stat-num">0+</span>
+          <p>Usuarios registrados</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SERVICIOS
+  ============================================ -->
+  <section class="services" id="servicios">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div class="stag-tag">Nuestros Servicios</div>
+        <h2>Todo lo que necesitas<br/><span class="grad-text">en un solo ecosistema</span></h2>
+        <p>Para comerciantes que quieren vender más, y para clientes que quieren vivir mejor.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="svc-card svc-hero-card" data-reveal>
+          <div class="svc-glow"></div>
+          <div class="svc-icon-wrap">🏪</div>
+          <h3>Tienda Digital Propia</h3>
+          <p>Crea tu tienda online personalizada en minutos. Logo, colores, productos — todo tuyo, sin necesitar un programador.</p>
+          <div class="svc-chips"><span>Sin código</span><span>Personalizable</span><span>Rápido</span></div>
+          <div class="svc-cta">Crear tienda →</div>
+        </div>
+        <div class="svc-card" data-reveal>
+          <div class="svc-icon-wrap">🛒</div>
+          <h3>Marketplace</h3>
+          <p>Tu negocio visible para miles de compradores en el ecosistema CALDAPAY.</p>
+          <div class="svc-chips"><span>Alta exposición</span></div>
+        </div>
+        <div class="svc-card" data-reveal>
+          <div class="svc-icon-wrap">📦</div>
+          <h3>Gestión de Inventario</h3>
+          <p>Control total de stock, alertas automáticas y reportes en tiempo real.</p>
+          <div class="svc-chips"><span>Tiempo real</span></div>
+        </div>
+        <div class="svc-card" data-reveal>
+          <div class="svc-icon-wrap">🛵</div>
+          <h3>Delivery Inteligente</h3>
+          <p>Repartidores verificados con seguimiento GPS en vivo para tus pedidos.</p>
+          <div class="svc-chips"><span>GPS</span><span>Pronto</span></div>
+        </div>
+        <div class="svc-card" data-reveal>
+          <div class="svc-icon-wrap">✉️</div>
+          <h3>Mensajería y Recados</h3>
+          <p>Encomiendas, diligencias y recados dentro de tu ciudad. Rápido y confiable.</p>
+          <div class="svc-chips"><span>Local</span></div>
+        </div>
+        <div class="svc-card svc-dark-card" data-reveal>
+          <div class="svc-icon-wrap">🤖</div>
+          <h3>Comercio Inteligente</h3>
+          <p>Analytics, recomendaciones con IA y marketing automatizado para crecer sin esfuerzo.</p>
+          <div class="svc-chips svc-chips-dark"><span>IA</span><span>Analytics</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       CÓMO FUNCIONA
+  ============================================ -->
+  <section class="hw3" id="como-funciona">
+  <div class="hw3-glow hw3-glow-a"></div>
+  <div class="hw3-glow hw3-glow-b"></div>
+  <div class="container hw3-container">
+    <div class="hw3-head">
+      <div class="hw3-eyebrow">Proceso simple</div>
+      <h2 class="hw3-title">¿Cómo funciona <span class="hw3-title-brand">CalPay</span>?</h2>
+      <p class="hw3-sub">Del registro al dinero en tu bolsillo en 5 pasos.</p>
+      <div class="hw3-divider"></div>
+    </div>
+    <div class="hw3-row" id="hw3Row">
+      <article class="hw3-step">
+        <div class="hw3-num">1</div>
+        <div class="hw3-card">
+          <div class="hw3-icon-box">
+            <img src="https://i.postimg.cc/3JfrvKjg/Chat-GPT-Image-16-jun-2026-07-46-31-p-m.png" alt="Registra tu tienda" class="hw3-icon-img">
+          </div>
+          <h3>Registra tu tienda</h3>
+          <p>Crea tu cuenta, personaliza con logo y colores. Sin código, en minutos.</p>
+        </div>
+      </article>
+      <div class="hw3-arrow"><div class="hw3-arrow-inner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div></div>
+      <article class="hw3-step">
+        <div class="hw3-num">2</div>
+        <div class="hw3-card">
+          <div class="hw3-icon-box">
+            <img src="https://i.postimg.cc/wB6Njx9W/Chat-GPT-Image-16-jun-2026-07-36-42-p-m.png" alt="Publica productos" class="hw3-icon-img">
+          </div>
+          <h3>Publica productos</h3>
+          <p>Sube fotos, precios y descripción. Gestiona tu inventario fácilmente.</p>
+        </div>
+      </article>
+      <div class="hw3-arrow"><div class="hw3-arrow-inner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div></div>
+      <article class="hw3-step hw3-step-feat">
+        <div class="hw3-num">3</div>
+        <div class="hw3-card">
+          <div class="hw3-icon-box">
+            <img src="https://i.postimg.cc/V64PPRKy/Chat-GPT-Image-16-jun-2026-07-51-17-p-m.png" alt="Clientes compran" class="hw3-icon-img">
+          </div>
+          <h3>Clientes compran</h3>
+          <p>Te encuentran, eligen y pagan de forma segura desde cualquier dispositivo.</p>
+        </div>
+      </article>
+      <div class="hw3-arrow"><div class="hw3-arrow-inner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div></div>
+      <article class="hw3-step">
+        <div class="hw3-num">4</div>
+        <div class="hw3-card">
+          <div class="hw3-icon-box">
+            <img src="https://i.postimg.cc/wB6WYdZ3/Chat-GPT-Image-16-jun-2026-07-56-30-p-m.png" alt="Coordina entrega" class="hw3-icon-img">
+          </div>
+          <h3>Coordina entrega</h3>
+          <p>Asignamos un repartidor verificado automáticamente para tu pedido.</p>
+        </div>
+      </article>
+      <div class="hw3-arrow"><div class="hw3-arrow-inner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div></div>
+      <article class="hw3-step">
+        <div class="hw3-num">5</div>
+        <div class="hw3-card">
+          <div class="hw3-icon-box">
+            <img src="https://i.postimg.cc/CM3pTzNL/Chat-GPT-Image-16-jun-2026-07-58-41-p-m.png" alt="Seguimiento vivo" class="hw3-icon-img">
+          </div>
+          <h3>Seguimiento vivo</h3>
+          <p>Comercio y cliente siguen el pedido en tiempo real con notificaciones.</p>
+        </div>
+      </article>
+    </div>
+    <div class="hw3-cta" id="hw3Cta">
+      <a href="auth.html#crear" class="hw3-cta-btn">
+        Crear mi tienda gratis
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+  <!-- ============================================
+       BENEFICIOS
+  ============================================ -->
+  <section class="benefits" id="beneficios">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div class="stag-tag">Beneficios</div>
+        <h2>Gana con CALDAPAY<br/><span class="grad-text">sin importar tu rol</span></h2>
+      </div>
+
+      <div class="tabs-nav" id="tabsNav">
+        <button class="tab-pill active" data-tab="comercios">🏪 Soy Comerciante</button>
+        <button class="tab-pill" data-tab="clientes">🛒 Soy Cliente</button>
+        <button class="tab-pill" data-tab="repartidores">🛵 Soy Repartidor</button>
+      </div>
+
+    <div class="tab-pane active" id="tab-comercios">
+          <div class="tab-visual">
+            <div class="tv-float-wrap">
+              <span class="tv-particle"></span>
+              <span class="tv-particle"></span>
+              <span class="tv-particle"></span>
+              <span class="tv-particle"></span>
+              <span class="tv-particle"></span>
+              <span class="tv-particle"></span>
+              <img src="https://i.postimg.cc/8C7fzMw4/Chat-GPT-Image-17-jun-2026-01-29-05-a-m-(1).png" alt="Comerciante CaldaPay" class="tv-float-img" />
+              <div class="tv-float-shadow"></div>
+            </div>
+          </div>
+
+          <div class="benefits-list">
+            <div class="bene-item" data-reveal><div class="bene-ico">🚀</div><div><h4>Lanza en minutos</h4><p>Tu tienda lista para recibir pedidos sin necesitar un desarrollador.</p></div></div>
+            <div class="bene-item" data-reveal><div class="bene-ico">💰</div><div><h4>Más ventas, menos costos</h4><p>Reduce gastos de local físico y llega a clientes en toda Venezuela.</p></div></div>
+            <div class="bene-item" data-reveal><div class="bene-ico">📊</div><div><h4>Analytics completo</h4><p>Reportes detallados de ventas, productos top y comportamiento.</p></div></div>
+            <div class="bene-item" data-reveal><div class="bene-ico">🔔</div><div><h4>Notificaciones al instante</h4><p>Alertas de pedidos, pagos y reseñas en tiempo real.</p></div></div>
+          </div>
+        </div>
+        
+<div class="tab-pane" id="tab-clientes">
+          <div class="tab-visual">
+            <div class="tv-float-wrap">
+              <span class="tv-particle"></span>
+              <span class="tv-particle"></span>
+              <span class="tv-particle"></span>
+              <span class="tv-particle"></span>
+              <span class="tv-particle"></span>
+              <span class="tv-particle"></span>
+              <img src="https://i.postimg.cc/5y7FtyBF/Chat-GPT-Image-17-jun-2026-12-47-21-a-m-(1).png" alt="Cliente CaldaPay" class="tv-float-img" />
+              <div class="tv-float-shadow"></div>
+            </div>
+          </div>
+
+          <div class="benefits-list">
+            <div class="bene-item" data-reveal><div class="bene-ico">🔍</div><div><h4>Encuentra todo</h4><p>Comida, ropa, tech, salud — miles de productos cerca de ti.</p></div></div>
+            <div class="bene-item" data-reveal><div class="bene-ico">🛡️</div><div><h4>Compra 100% segura</h4><p>Pagos protegidos y negocios verificados para tu tranquilidad.</p></div></div>
+            <div class="bene-item" data-reveal><div class="bene-ico">📍</div><div><h4>Rastreo en vivo</h4><p>Sigue tu pedido en tiempo real desde que sale hasta tu puerta.</p></div></div>
+            <div class="bene-item" data-reveal><div class="bene-ico">⭐</div><div><h4>Reseñas reales</h4><p>Lee opiniones de compradores reales antes de decidir.</p></div></div>
+          </div>
+        </div>
+        
+<div class="tab-pane" id="tab-repartidores">
+          <div class="tab-visual">
+            <div class="tv-float-wrap">
+              <span class="tv-particle"></span>
+              <span class="tv-particle"></span>
+              <span class="tv-particle"></span>
+              <span class="tv-particle"></span>
+              <span class="tv-particle"></span>
+              <span class="tv-particle"></span>
+              <img src="https://i.postimg.cc/Njwrf3T6/Chat-GPT-Image-17-jun-2026-01-22-50-a-m-(1).png" alt="Repartidor CaldaPay" class="tv-float-img" />
+              <div class="tv-float-shadow"></div>
+            </div>
+          </div>
+
+          <div class="benefits-list">
+            <div class="bene-item" data-reveal><div class="bene-ico">💵</div><div><h4>Gana más, a tu ritmo</h4><p>Acepta pedidos según disponibilidad y zona. Sin horario fijo.</p></div></div>
+            <div class="bene-item" data-reveal><div class="bene-ico">🗺️</div><div><h4>Rutas optimizadas</h4><p>GPS integrado para maximizar entregas por hora.</p></div></div>
+            <div class="bene-item" data-reveal><div class="bene-ico">📱</div><div><h4>App súper simple</h4><p>Recibe pedidos, navega y confirma entregas sin complicaciones.</p></div></div>
+            <div class="bene-item" data-reveal><div class="bene-ico">🏆</div><div><h4>Sistema de recompensas</h4><p>Bonos por calificaciones altas y entregas completadas.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+<!-- *** QUIÉNES SOMOS *** -->
+<section class="qs2-section" id="nosotros">
+  <div class="qs2-bg"></div>
+  <div class="qs2-lines"></div>
+  <div class="qs2-inner">
+
+    <div class="qs2-head">
+      <div class="qs2-pill"><span class="qs2-pill-dot"></span> Quiénes somos</div>
+      <h2 class="qs2-h2">El equipo detrás de <span class="qs2-grad">CaldaPay</span></h2>
+      <p class="qs2-sub">Cinco profesionales venezolanos construyendo el comercio digital del futuro.</p>
+      <div class="qs2-divider"></div>
+    </div>
+
+    <div class="qs2-slider-wrap">
+      <div class="qs2-accordion" id="qs2Accordion">
+
+        <div class="qs2-slide" style="background-image:url('https://i.postimg.cc/HnvrcrLF/ANALISTA.jpg')">
+          <span class="qs2-num">01</span>
+          <div class="qs2-vertical-name">Salvador Caraballo</div>
+          <div class="qs2-content">
+            <span class="qs2-tag">Dev Full Stack</span>
+            <div class="qs2-name">Salvador<br>Caraballo</div>
+            <div class="qs2-socials">
+              <a class="qs2-soc" href="#" aria-label="LinkedIn">in</a>
+              <a class="qs2-soc" href="#" aria-label="GitHub">gh</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="qs2-slide" style="background-image:url('https://i.postimg.cc/FKxskYW7/ARQUITECTO.jpg')">
+          <span class="qs2-num">02</span>
+          <div class="qs2-vertical-name">Juan Cabezuelo</div>
+          <div class="qs2-content">
+            <span class="qs2-tag">UX / UI Designer</span>
+            <div class="qs2-name">Juan<br>Cabezuelo</div>
+            <div class="qs2-socials">
+              <a class="qs2-soc" href="#" aria-label="LinkedIn">in</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="qs2-slide" style="background-image:url('https://i.postimg.cc/63Y3g8nS/LIDER.jpg')">
+          <span class="qs2-num">03</span>
+          <div class="qs2-vertical-name">Jesus Calrello</div>
+          <div class="qs2-content">
+            <span class="qs2-tag">CEO &amp; Founder</span>
+            <div class="qs2-name">Jesus<br>Calrello</div>
+            <div class="qs2-socials">
+              <a class="qs2-soc" href="#" aria-label="LinkedIn">in</a>
+              <a class="qs2-soc" href="#" aria-label="Instagram">ig</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="qs2-slide" style="background-image:url('https://i.postimg.cc/qqF7BWmD/PROGRAMADOR.jpg')">
+          <span class="qs2-num">04</span>
+          <div class="qs2-vertical-name">Luis Lopez</div>
+          <div class="qs2-content">
+            <span class="qs2-tag">Backend Dev</span>
+            <div class="qs2-name">Luis<br>Lopez</div>
+            <div class="qs2-socials">
+              <a class="qs2-soc" href="#" aria-label="LinkedIn">in</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="qs2-slide" style="background-image:url('https://i.postimg.cc/wTtv4Tvw/SOPORTE.jpg')">
+          <span class="qs2-num">05</span>
+          <div class="qs2-vertical-name">Armando</div>
+          <div class="qs2-content">
+            <span class="qs2-tag">Marketing &amp; Growth</span>
+            <div class="qs2-name">Armando</div>
+            <div class="qs2-socials">
+              <a class="qs2-soc" href="#" aria-label="LinkedIn">in</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="qs2-dots-bar" id="qs2Dots">
+      <div class="qs2-dot-item" data-i="0"></div>
+      <div class="qs2-dot-item" data-i="1"></div>
+      <div class="qs2-dot-item" data-i="2"></div>
+      <div class="qs2-dot-item" data-i="3"></div>
+      <div class="qs2-dot-item" data-i="4"></div>
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- ============================================
+       TESTIMONIOS
+  ============================================ -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div class="stag-tag">Testimonios</div>
+        <h2>Lo que dice <span class="grad-text">nuestra comunidad</span></h2>
+        <p>Experiencias reales de personas que ya usan CALDAPAY.</p>
+      </div>
+
+      <div class="testi-track-wrap">
+        <div class="testi-track" id="testiTrack">
+          <div class="testi-card">
+            <div class="tc-stars">★★★★★</div>
+            <p>"CALDAPAY transformó mi pequeño negocio de comida. Ahora recibo pedidos online y mis ventas crecieron 200% en el primer mes."</p>
+            <div class="tc-user">
+              <div class="tc-av">👩‍🍳</div>
+              <div><strong>María González</strong><span>Restaurante · Caracas</span></div>
+            </div>
+          </div>
+          <div class="testi-card testi-featured">
+            <div class="tc-badge">⭐ Destacado</div>
+            <div class="tc-stars">★★★★★</div>
+            <p>"La plataforma más fácil que he usado. En menos de una hora ya tenía mi tienda de ropa lista para vender."</p>
+            <div class="tc-user">
+              <div class="tc-av">👨‍💼</div>
+              <div><strong>Carlos Rodríguez</strong><span>Tienda de Ropa · Maracaibo</span></div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <div class="tc-stars">★★★★★</div>
+            <p>"Como cliente me encanta poder comprar de varios negocios en un solo lugar y saber exactamente cuándo llega mi pedido."</p>
+            <div class="tc-user">
+              <div class="tc-av">👩‍💻</div>
+              <div><strong>Laura Méndez</strong><span>Usuaria · Valencia</span></div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <div class="tc-stars">★★★★★</div>
+            <p>"Como repartidor tengo más control sobre mi tiempo y gano mejor. El GPS y las rutas optimizadas son increíbles."</p>
+            <div class="tc-user">
+              <div class="tc-av">🛵</div>
+              <div><strong>Andrés Pérez</strong><span>Repartidor · Valencia</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       CTA
+  ============================================ -->
+  <section class="cta-section">
+    <div class="cta-bg">
+      <div class="cta-orb cta-orb-1"></div>
+      <div class="cta-orb cta-orb-2"></div>
+    </div>
+    <div class="cta-content" data-reveal>
+      <div class="cta-emoji-wrap">
+        <span class="cta-emoji">🚀</span>
+      </div>
+      <h2>¿Listo para hacer crecer<br/>tu negocio con <span class="orange-text">CALDAPAY</span>?</h2>
+      <p>Únete a miles de comercios y clientes que ya están transformando su vida digital. Sin riesgos, sin complicaciones.</p>
+      <div class="cta-btns">
+        <a href="auth.html#crear" class="cta-btn-main">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          Comienza gratis
+        </a>
+        <a href="#contacto" class="cta-btn-ghost">Habla con nosotros →</a>
+      </div>
+      <p class="cta-fine">✅ Gratis para comenzar · Sin tarjeta de crédito · Cancela cuando quieras</p>
+    </div>
+  </section>
+
+  <!-- ============================================
+       CONTACTO
+  ============================================ -->
+  <section class="contact" id="contacto">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div class="stag-tag">Contacto</div>
+        <h2>Hablemos sobre tu<br/><span class="grad-text">negocio digital</span></h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info" data-reveal>
+          <div class="ci-row">
+            <div class="ci-ico">📧</div>
+            <div><strong>Email</strong><a href="mailto:hola@caldapay.com">hola@caldapay.com</a></div>
+          </div>
+          <div class="ci-row">
+            <div class="ci-ico">💬</div>
+            <div><strong>WhatsApp</strong><a href="tel:+584120000000">+58 412 000-0000</a></div>
+          </div>
+          <div class="ci-row">
+            <div class="ci-ico">🏢</div>
+            <div><strong>Empresa</strong><span>CMLTECH · Venezuela 🇻🇪</span></div>
+          </div>
+          <div class="social-links">
+            <a href="#" class="soc" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+            <a href="#" class="soc" aria-label="Twitter/X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a href="#" class="soc" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+          </div>
+        </div>
+
+        <form class="contact-form" data-reveal novalidate>
+          <div class="form-duo">
+            <div class="form-field"><label>Nombre completo</label><input type="text" placeholder="Tu nombre" required /></div>
+            <div class="form-field"><label>Correo electrónico</label><input type="email" placeholder="tu@email.com" required /></div>
+          </div>
+          <div class="form-field">
+            <label>Soy…</label>
+            <select>
+              <option value="">Selecciona tu rol</option>
+              <option>Comerciante / Vendedor</option>
+              <option>Cliente / Comprador</option>
+              <option>Repartidor</option>
+              <option>Inversor / Alianza</option>
+            </select>
+          </div>
+          <div class="form-field"><label>Mensaje</label><textarea rows="4" placeholder="Cuéntanos sobre tu negocio o consulta…"></textarea></div>
+          <button type="submit" class="btn-submit">
+            Enviar mensaje
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FOOTER
+  ============================================ -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a href="#inicio" class="nav-logo footer-logo">
+            <div class="logo-mark">
+              <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+                <rect width="36" height="36" rx="10" fill="url(#fGrad)"/>
+                <path d="M9 18.5L14.5 24L27 12" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <defs><linearGradient id="fGrad" x1="0" y1="0" x2="36" y2="36"><stop stop-color="#f97316"/><stop offset="1" stop-color="#ef4444"/></linearGradient></defs>
+              </svg>
+            </div>
+            <span class="logo-wordmark">Calda<em>Pay</em></span>
+          </a>
+          <p>El ecosistema digital que conecta comercios, clientes y repartidores en Venezuela.</p>
+          <div class="footer-soc">
+            <a href="#" aria-label="Instagram"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+            <a href="#" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a href="#" aria-label="Facebook"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-cols">
+          <div class="f-col"><h5>Plataforma</h5><ul><li><a href="#servicios">Servicios</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#beneficios">Beneficios</a></li><li><a href="#">Precios</a></li></ul></div>
+          <div class="f-col"><h5>Empresa</h5><ul><li><a href="#nosotros">Sobre CMLTECH</a></li><li><a href="#">Blog</a></li><li><a href="#">Prensa</a></li><li><a href="#">Carreras</a></li></ul></div>
+          <div class="f-col"><h5>Legal</h5><ul><li><a href="#">Términos de uso</a></li><li><a href="#">Privacidad</a></li><li><a href="#">Cookies</a></li></ul></div>
+          <div class="f-col"><h5>Contacto</h5><ul><li><a href="mailto:hola@caldapay.com">hola@caldapay.com</a></li><li><a href="tel:+584120000000">+58 412 000-0000</a></li><li><span>Venezuela 🇻🇪</span></li></ul></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>© 2025 <strong>CALDAPAY</strong> — Desarrollado por <strong>CMLTECH</strong>. Todos los derechos reservados.</p>
+        <p>Hecho con ❤️ en Venezuela</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" aria-label="Volver arriba">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>

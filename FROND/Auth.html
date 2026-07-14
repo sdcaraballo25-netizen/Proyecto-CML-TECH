@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CALDAPAY — Iniciar sesión o crear cuenta</title>
+  <meta name="description" content="Accede o crea tu cuenta en CALDAPAY: el ecosistema digital que conecta comercios, clientes y repartidores en Venezuela." />
+  <link rel="stylesheet" href="auth.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
+</head>
+<body class="auth-body">
+
+  <!-- FONDO ANIMADO -->
+  <div class="auth-bg" aria-hidden="true"></div>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+  <div class="bg-orb orb-3" aria-hidden="true"></div>
+  <div class="bg-orb orb-4" aria-hidden="true"></div>
+
+  <!-- TOPBAR -->
+  <header class="auth-topbar">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-mark">
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+          <rect width="36" height="36" rx="10" fill="url(#logoGradAuth)"/>
+          <path d="M9 18.5L14.5 24L27 12" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="logoGradAuth" x1="0" y1="0" x2="36" y2="36">
+              <stop stop-color="#f97316"/>
+              <stop offset="1" stop-color="#ef4444"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <span class="logo-wordmark">Calda<em>Pay</em></span>
+    </a>
+
+    <a href="index.html" class="topbar-back">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      <span>Volver al inicio</span>
+    </a>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main class="auth-main">
+    <div class="auth-shell" id="authShell">
+
+      <!-- ============================================
+           PANEL IZQUIERDO — fondo claro/cálido + imagen en tarjeta
+      ============================================ -->
+      <aside class="auth-aside" aria-hidden="true">
+        <!-- Glow de fondo -->
+        <div class="aside-glow"></div>
+
+        <!-- Pill de estado -->
+        <div class="aside-pill">
+          <span class="pill-dot"></span>
+          Plataforma activa · Venezuela 🇻🇪
+        </div>
+
+        <!-- Partículas decorativas -->
+        <span class="aside-particle particle-1"></span>
+        <span class="aside-particle particle-2"></span>
+        <span class="aside-particle particle-3"></span>
+        <span class="aside-particle particle-4"></span>
+        <span class="aside-particle particle-5"></span>
+        <span class="aside-particle particle-6"></span>
+
+        <!-- Imagen principal, grande y flotante -->
+        <div class="aside-hero-wrap">
+          <img
+            class="aside-hero-image"
+            src="https://i.postimg.cc/fWKc9VX9/Chat-GPT-Image-22-jun-2026-06-55-05-p-m.png"
+            alt="CaldaPay — ecosistema de comercio digital"
+            draggable="false"
+          />
+        </div>
+
+        <!-- Texto de marca -->
+        <div class="aside-caption">
+          <h2>Tu negocio, en un solo lugar</h2>
+          <p>Comercios, clientes y repartidores conectados en una sola plataforma, hecha para Venezuela.</p>
+        </div>
+      </aside>
+
+      <!-- ============================================
+           PANEL DE FORMULARIOS
+      ============================================ -->
+      <section class="auth-panel">
+
+        <!-- VISTA 0: SELECCIÓN INICIAL -->
+        <div class="auth-view active" id="view-select" data-view="select">
+          <div class="view-head">
+            <div class="stag-tag">Bienvenido</div>
+            <h1>Tu cuenta CALDAPAY</h1>
+            <p>Elige cómo quieres continuar para empezar a comprar, vender o repartir.</p>
+          </div>
+
+          <div class="select-actions">
+            <button class="select-card select-card-primary" type="button" data-goto="login">
+              <div class="select-card-icon">🔐</div>
+              <div class="select-card-text">
+                <strong>Iniciar Sesión</strong>
+                <span>Ya tengo una cuenta CALDAPAY</span>
+              </div>
+              <svg class="select-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+
+            <button class="select-card" type="button" data-goto="role">
+              <div class="select-card-icon">✨</div>
+              <div class="select-card-text">
+                <strong>Crear Cuenta</strong>
+                <span>Soy nuevo en CALDAPAY</span>
+              </div>
+              <svg class="select-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+
+          <div class="view-foot">
+            <p class="legal-fine">Al continuar aceptas nuestros <a href="#">Términos de uso</a> y <a href="#">Política de privacidad</a>.</p>
+          </div>
+        </div>
+
+        <!-- VISTA 1: INICIAR SESIÓN -->
+        <div class="auth-view" id="view-login" data-view="login">
+          <button class="view-back" type="button" data-goto="select" aria-label="Volver">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          </button>
+          <div class="view-head">
+            <div class="stag-tag">Acceso a tu cuenta</div>
+            <h1>Inicia sesión</h1>
+            <p>Ingresa tus datos para continuar comprando, vendiendo o repartiendo.</p>
+          </div>
+
+          <form class="auth-form" id="formLogin" novalidate autocomplete="on">
+            <div class="form-field">
+              <label for="loginEmail">Correo electrónico</label>
+              <div class="input-icon-wrap">
+                <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 6l-10 7L2 6"/><path d="M2 6h20v12H2z"/></svg>
+                <input type="email" id="loginEmail" name="email" placeholder="tu@email.com" required autocomplete="email" />
+              </div>
+              <span class="field-error" data-error-for="loginEmail"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="loginPassword">Contraseña</label>
+              <div class="input-icon-wrap">
+                <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                <input type="password" id="loginPassword" name="password" placeholder="••••••••" required autocomplete="current-password" minlength="6" />
+                <button type="button" class="input-toggle" data-toggle-for="loginPassword" aria-label="Mostrar contraseña">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <span class="field-error" data-error-for="loginPassword"></span>
+            </div>
+
+            <div class="form-row-between">
+              <label class="checkbox-wrap">
+                <input type="checkbox" id="rememberMe" name="remember" />
+                <span class="checkbox-box"></span>
+                <span class="checkbox-label">Recordarme</span>
+              </label>
+              <a href="#" class="link-quiet" id="forgotPasswordLink">¿Olvidaste tu contraseña?</a>
+            </div>
+
+            <div class="two-factor-block" id="twoFactorBlock" hidden>
+              <div class="form-field">
+                <label for="otpCode">Código de verificación</label>
+                <input type="text" id="otpCode" name="otp" inputmode="numeric" maxlength="6" placeholder="000000" class="otp-input" />
+              </div>
+              <p class="two-factor-hint">Enviamos un código a tu correo registrado.</p>
+            </div>
+
+            <button type="submit" class="btn-fire btn-block btn-submit-auth" id="loginSubmitBtn">
+              <span class="btn-label">Iniciar Sesión</span>
+              <svg class="btn-spinner" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg>
+            </button>
+
+            <p class="form-switch">
+              ¿No tienes cuenta? <button type="button" class="link-strong" data-goto="role">Crear cuenta</button>
+            </p>
+          </form>
+        </div>
+
+        <!-- VISTA 2: SELECCIÓN TIPO DE CUENTA -->
+        <div class="auth-view" id="view-role" data-view="role">
+          <button class="view-back" type="button" data-goto="select" aria-label="Volver">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          </button>
+          <div class="view-head">
+            <div class="stag-tag">Crear cuenta</div>
+            <h1>¿Qué tipo de cuenta deseas crear?</h1>
+            <p>Elige la opción que mejor describe cómo usarás CALDAPAY.</p>
+          </div>
+          <div class="role-grid">
+            <button class="role-card role-card-featured" type="button" data-goto="register-client">
+              <div class="role-card-icon">👤</div>
+              <div class="role-card-body">
+                <h3>Cliente / Comprador</h3>
+                <p>Compra productos, solicita entregas y utiliza los servicios de CALDAPAY.</p>
+              </div>
+              <svg class="role-card-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+            <button class="role-card" type="button" data-goto="register-merchant">
+              <div class="role-card-icon">🏪</div>
+              <div class="role-card-body">
+                <h3>Comerciante</h3>
+                <p>Vende productos, administra una tienda y recibe pedidos.</p>
+              </div>
+              <svg class="role-card-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+            <button class="role-card" type="button" data-goto="register-rider">
+              <div class="role-card-icon">🛵</div>
+              <div class="role-card-body">
+                <h3>Repartidor</h3>
+                <p>Entrega pedidos, gestiona tus rutas y genera ingresos con CALDAPAY.</p>
+              </div>
+              <svg class="role-card-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- VISTA 3: REGISTRO CLIENTE -->
+        <div class="auth-view" id="view-register-client" data-view="register-client">
+          <button class="view-back" type="button" data-goto="role" aria-label="Volver">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          </button>
+          <div class="view-head">
+            <div class="stag-tag">👤 Cliente / Comprador</div>
+            <h1>Crea tu cuenta</h1>
+            <p>Solo necesitamos lo básico para empezar. Podrás completar tu perfil después.</p>
+          </div>
+          <form class="auth-form" id="formRegisterClient" novalidate autocomplete="on">
+            <div class="form-duo-auth">
+              <div class="form-field">
+                <label for="clientFirstName">Nombre</label>
+                <input type="text" id="clientFirstName" name="firstName" placeholder="Tu nombre" required autocomplete="given-name" />
+                <span class="field-error" data-error-for="clientFirstName"></span>
+              </div>
+              <div class="form-field">
+                <label for="clientLastName">Apellido</label>
+                <input type="text" id="clientLastName" name="lastName" placeholder="Tu apellido" required autocomplete="family-name" />
+                <span class="field-error" data-error-for="clientLastName"></span>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="clientEmail">Correo electrónico</label>
+              <input type="email" id="clientEmail" name="email" placeholder="tu@email.com" required autocomplete="email" />
+              <span class="field-error" data-error-for="clientEmail"></span>
+            </div>
+            <div class="form-field">
+              <label for="clientPhone">Teléfono</label>
+              <input type="tel" id="clientPhone" name="phone" placeholder="0412 000 0000" required autocomplete="tel" />
+              <span class="field-error" data-error-for="clientPhone"></span>
+            </div>
+            <div class="form-duo-auth">
+              <div class="form-field">
+                <label for="clientPassword">Contraseña</label>
+                <div class="input-icon-wrap">
+                  <input type="password" id="clientPassword" name="password" placeholder="Mínimo 8 caracteres" required autocomplete="new-password" minlength="8" />
+                  <button type="button" class="input-toggle" data-toggle-for="clientPassword" aria-label="Mostrar contraseña">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+                <span class="field-error" data-error-for="clientPassword"></span>
+              </div>
+              <div class="form-field">
+                <label for="clientPasswordConfirm">Confirmar contraseña</label>
+                <div class="input-icon-wrap">
+                  <input type="password" id="clientPasswordConfirm" name="passwordConfirm" placeholder="Repite tu contraseña" required autocomplete="new-password" />
+                  <button type="button" class="input-toggle" data-toggle-for="clientPasswordConfirm" aria-label="Mostrar contraseña">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+                <span class="field-error" data-error-for="clientPasswordConfirm"></span>
+              </div>
+            </div>
+            <div class="password-strength" id="clientPasswordStrength" aria-hidden="true">
+              <div class="strength-bars"><span></span><span></span><span></span><span></span></div>
+              <span class="strength-label">Seguridad de la contraseña</span>
+            </div>
+            <label class="checkbox-wrap checkbox-terms">
+              <input type="checkbox" id="clientTerms" name="terms" required />
+              <span class="checkbox-box"></span>
+              <span class="checkbox-label">Acepto los <a href="#">términos y condiciones</a>.</span>
+            </label>
+            <span class="field-error" data-error-for="clientTerms"></span>
+            <button type="submit" class="btn-fire btn-block btn-submit-auth" id="clientSubmitBtn">
+              <span class="btn-label">Crear Cuenta</span>
+              <svg class="btn-spinner" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg>
+            </button>
+            <p class="form-switch">
+              ¿Ya tienes cuenta? <button type="button" class="link-strong" data-goto="login">Inicia sesión</button>
+            </p>
+          </form>
+        </div>
+
+        <!-- VISTA 4: REGISTRO COMERCIANTE -->
+        <div class="auth-view" id="view-register-merchant" data-view="register-merchant">
+          <button class="view-back" type="button" data-goto="role" aria-label="Volver">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          </button>
+          <div class="view-head">
+            <div class="stag-tag">🏪 Comerciante</div>
+            <h1>Crea tu cuenta comercial</h1>
+            <p>Solo lo esencial para empezar. La verificación de tu negocio se hace después.</p>
+          </div>
+          <form class="auth-form" id="formRegisterMerchant" novalidate autocomplete="on">
+            <div class="form-duo-auth">
+              <div class="form-field">
+                <label for="merchantOwnerName">Nombre del propietario</label>
+                <input type="text" id="merchantOwnerName" name="ownerName" placeholder="Tu nombre completo" required autocomplete="name" />
+                <span class="field-error" data-error-for="merchantOwnerName"></span>
+              </div>
+              <div class="form-field">
+                <label for="merchantStoreName">Nombre del comercio</label>
+                <input type="text" id="merchantStoreName" name="storeName" placeholder="Ej. Pizza Roma" required />
+                <span class="field-error" data-error-for="merchantStoreName"></span>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="merchantEmail">Correo electrónico</label>
+              <input type="email" id="merchantEmail" name="email" placeholder="tu@email.com" required autocomplete="email" />
+              <span class="field-error" data-error-for="merchantEmail"></span>
+            </div>
+            <div class="form-duo-auth">
+              <div class="form-field">
+                <label for="merchantPhone">Teléfono</label>
+                <input type="tel" id="merchantPhone" name="phone" placeholder="0412 000 0000" required autocomplete="tel" />
+                <span class="field-error" data-error-for="merchantPhone"></span>
+              </div>
+              <div class="form-field">
+                <label for="merchantCity">Ciudad</label>
+                <input type="text" id="merchantCity" name="city" placeholder="Ej. Caracas" required autocomplete="address-level2" />
+                <span class="field-error" data-error-for="merchantCity"></span>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="merchantCategory">Categoría del negocio</label>
+              <select id="merchantCategory" name="category" required>
+                <option value="">Selecciona una categoría</option>
+                <option value="comida">Comida y restaurantes</option>
+                <option value="moda">Moda y accesorios</option>
+                <option value="tech">Tecnología</option>
+                <option value="salud">Salud y bienestar</option>
+                <option value="hogar">Hogar y ferretería</option>
+                <option value="belleza">Belleza y cuidado personal</option>
+                <option value="otro">Otro</option>
+              </select>
+              <span class="field-error" data-error-for="merchantCategory"></span>
+            </div>
+            <div class="form-duo-auth">
+              <div class="form-field">
+                <label for="merchantPassword">Contraseña</label>
+                <div class="input-icon-wrap">
+                  <input type="password" id="merchantPassword" name="password" placeholder="Mínimo 8 caracteres" required autocomplete="new-password" minlength="8" />
+                  <button type="button" class="input-toggle" data-toggle-for="merchantPassword" aria-label="Mostrar contraseña">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+                <span class="field-error" data-error-for="merchantPassword"></span>
+              </div>
+              <div class="form-field">
+                <label for="merchantPasswordConfirm">Confirmar contraseña</label>
+                <div class="input-icon-wrap">
+                  <input type="password" id="merchantPasswordConfirm" name="passwordConfirm" placeholder="Repite tu contraseña" required autocomplete="new-password" />
+                  <button type="button" class="input-toggle" data-toggle-for="merchantPasswordConfirm" aria-label="Mostrar contraseña">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+                <span class="field-error" data-error-for="merchantPasswordConfirm"></span>
+              </div>
+            </div>
+            <div class="password-strength" id="merchantPasswordStrength" aria-hidden="true">
+              <div class="strength-bars"><span></span><span></span><span></span><span></span></div>
+              <span class="strength-label">Seguridad de la contraseña</span>
+            </div>
+            <label class="checkbox-wrap checkbox-terms">
+              <input type="checkbox" id="merchantTerms" name="terms" required />
+              <span class="checkbox-box"></span>
+              <span class="checkbox-label">Acepto los <a href="#">términos y condiciones</a>.</span>
+            </label>
+            <span class="field-error" data-error-for="merchantTerms"></span>
+            <div class="merchant-note">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+              <span>Tras crear tu cuenta, te pediremos RIF, documentos y datos bancarios durante la verificación del negocio.</span>
+            </div>
+            <button type="submit" class="btn-fire btn-block btn-submit-auth" id="merchantSubmitBtn">
+              <span class="btn-label">Crear Cuenta Comercial</span>
+              <svg class="btn-spinner" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg>
+            </button>
+            <p class="form-switch">
+              ¿Ya tienes cuenta? <button type="button" class="link-strong" data-goto="login">Inicia sesión</button>
+            </p>
+          </form>
+        </div>
+
+        <!-- VISTA 5: REGISTRO REPARTIDOR -->
+        <div class="auth-view" id="view-register-rider" data-view="register-rider">
+          <button class="view-back" type="button" data-goto="role" aria-label="Volver">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          </button>
+          <div class="view-head">
+            <div class="stag-tag">🛵 Repartidor</div>
+            <h1>Únete como repartidor</h1>
+            <p>Solo lo esencial para empezar. Verificaremos tu vehículo y documentos después.</p>
+          </div>
+          <form class="auth-form" id="formRegisterRider" novalidate autocomplete="on">
+            <div class="form-duo-auth">
+              <div class="form-field">
+                <label for="riderFirstName">Nombre</label>
+                <input type="text" id="riderFirstName" name="firstName" placeholder="Tu nombre" required autocomplete="given-name" />
+                <span class="field-error" data-error-for="riderFirstName"></span>
+              </div>
+              <div class="form-field">
+                <label for="riderLastName">Apellido</label>
+                <input type="text" id="riderLastName" name="lastName" placeholder="Tu apellido" required autocomplete="family-name" />
+                <span class="field-error" data-error-for="riderLastName"></span>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="riderEmail">Correo electrónico</label>
+              <input type="email" id="riderEmail" name="email" placeholder="tu@email.com" required autocomplete="email" />
+              <span class="field-error" data-error-for="riderEmail"></span>
+            </div>
+            <div class="form-duo-auth">
+              <div class="form-field">
+                <label for="riderPhone">Teléfono</label>
+                <input type="tel" id="riderPhone" name="phone" placeholder="0412 000 0000" required autocomplete="tel" />
+                <span class="field-error" data-error-for="riderPhone"></span>
+              </div>
+              <div class="form-field">
+                <label for="riderCity">Ciudad de operación</label>
+                <input type="text" id="riderCity" name="city" placeholder="Ej. Caracas" required autocomplete="address-level2" />
+                <span class="field-error" data-error-for="riderCity"></span>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="riderVehicle">Tipo de vehículo</label>
+              <select id="riderVehicle" name="vehicle" required>
+                <option value="">Selecciona tu vehículo</option>
+                <option value="moto">Moto</option>
+                <option value="bicicleta">Bicicleta</option>
+                <option value="carro">Carro</option>
+                <option value="a-pie">A pie</option>
+              </select>
+              <span class="field-error" data-error-for="riderVehicle"></span>
+            </div>
+            <div class="form-duo-auth">
+              <div class="form-field">
+                <label for="riderPassword">Contraseña</label>
+                <div class="input-icon-wrap">
+                  <input type="password" id="riderPassword" name="password" placeholder="Mínimo 8 caracteres" required autocomplete="new-password" minlength="8" />
+                  <button type="button" class="input-toggle" data-toggle-for="riderPassword" aria-label="Mostrar contraseña">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+                <span class="field-error" data-error-for="riderPassword"></span>
+              </div>
+              <div class="form-field">
+                <label for="riderPasswordConfirm">Confirmar contraseña</label>
+                <div class="input-icon-wrap">
+                  <input type="password" id="riderPasswordConfirm" name="passwordConfirm" placeholder="Repite tu contraseña" required autocomplete="new-password" />
+                  <button type="button" class="input-toggle" data-toggle-for="riderPasswordConfirm" aria-label="Mostrar contraseña">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+                <span class="field-error" data-error-for="riderPasswordConfirm"></span>
+              </div>
+            </div>
+            <div class="password-strength" id="riderPasswordStrength" aria-hidden="true">
+              <div class="strength-bars"><span></span><span></span><span></span><span></span></div>
+              <span class="strength-label">Seguridad de la contraseña</span>
+            </div>
+            <label class="checkbox-wrap checkbox-terms">
+              <input type="checkbox" id="riderTerms" name="terms" required />
+              <span class="checkbox-box"></span>
+              <span class="checkbox-label">Acepto los <a href="#">términos y condiciones</a>.</span>
+            </label>
+            <span class="field-error" data-error-for="riderTerms"></span>
+            <div class="merchant-note">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+              <span>Tras crear tu cuenta, te pediremos cédula, licencia de conducir y foto de tu vehículo para activar tu perfil de repartidor.</span>
+            </div>
+            <button type="submit" class="btn-fire btn-block btn-submit-auth" id="riderSubmitBtn">
+              <span class="btn-label">Crear Cuenta de Repartidor</span>
+              <svg class="btn-spinner" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg>
+            </button>
+            <p class="form-switch">
+              ¿Ya tienes cuenta? <button type="button" class="link-strong" data-goto="login">Inicia sesión</button>
+            </p>
+          </form>
+        </div>
+
+      </section>
+    </div>
+
+    <button class="admin-discreet-link" id="adminDiscreetLink" type="button">Acceso administrativo</button>
+  </main>
+
+  <!-- MODAL ADMINISTRADOR -->
+  <div class="admin-modal-overlay" id="adminModalOverlay">
+    <div class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+      <button class="admin-modal-close" id="adminModalClose" aria-label="Cerrar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="admin-modal-head">
+        <div class="admin-modal-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+        </div>
+        <h2 id="adminModalTitle">Acceso administrativo</h2>
+        <p>Panel restringido para personal autorizado de CMLTECH.</p>
+      </div>
+      <form class="auth-form" id="formAdminLogin" novalidate autocomplete="off">
+        <div class="form-field">
+          <label for="adminUser">Usuario administrador</label>
+          <input type="text" id="adminUser" name="adminUser" placeholder="usuario.admin" required autocomplete="username" />
+          <span class="field-error" data-error-for="adminUser"></span>
+        </div>
+        <div class="form-field">
+          <label for="adminPassword">Contraseña</label>
+          <div class="input-icon-wrap">
+            <input type="password" id="adminPassword" name="adminPassword" placeholder="••••••••" required autocomplete="current-password" />
+            <button type="button" class="input-toggle" data-toggle-for="adminPassword" aria-label="Mostrar contraseña">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <span class="field-error" data-error-for="adminPassword"></span>
+        </div>
+        <button type="submit" class="btn-admin-submit" id="adminSubmitBtn">
+          <span class="btn-label">Ingresar</span>
+          <svg class="btn-spinner" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+  <!-- TOASTS -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="auth.js?v=5"></script>
+</body>
+</html>

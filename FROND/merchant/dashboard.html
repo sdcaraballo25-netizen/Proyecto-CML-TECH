@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CALDAPAY — Panel de Comercio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================
+       TOKENS — hereda la paleta del Auth
+    ============================================ */
+    :root {
+      --orange:      #f97316;
+      --orange-deep: #ea6a0a;
+      --orange-lite: #fff7ed;
+      --orange-pale: #ffedd5;
+      --red-500:     #ef4444;
+      --success:     #10b981;
+      --amber:       #fbbf24;
+
+      --white:  #ffffff;
+      --off:    #fafaf9;
+      --g50:    #f9fafb;
+      --g100:   #f3f4f6;
+      --g200:   #e5e7eb;
+      --g300:   #d1d5db;
+      --g400:   #9ca3af;
+      --g500:   #6b7280;
+      --g600:   #4b5563;
+      --g700:   #374151;
+      --g800:   #1f2937;
+      --g900:   #111827;
+
+      --grad-orange: linear-gradient(135deg, #f97316 0%, #ef4444 100%);
+      --sh-sm:   0 1px 3px rgba(0,0,0,.07);
+      --sh-md:   0 4px 16px rgba(0,0,0,.08);
+      --sh-lg:   0 12px 40px rgba(0,0,0,.10);
+      --sh-orange: 0 8px 24px rgba(249,115,22,.30);
+
+      --font-head: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --r-sm:   8px;
+      --r-md:   14px;
+      --r-lg:   20px;
+      --r-xl:   28px;
+      --r-full: 9999px;
+      --t-base: .25s ease;
+      --sidebar-w: 252px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: #fdf6ef;
+      color: var(--g800);
+      min-height: 100vh;
+      display: flex;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; border: none; background: none; cursor: pointer; }
+    img { display: block; max-width: 100%; }
+
+    /* ============================================
+       FONDO AMBIENTAL (igual al Auth)
+    ============================================ */
+    .page-bg {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(ellipse 70% 55% at 85% 10%, rgba(249,115,22,.08) 0%, transparent 60%),
+        radial-gradient(ellipse 55% 45% at 10% 80%, rgba(251,191,36,.06) 0%, transparent 55%),
+        radial-gradient(ellipse 45% 40% at 50% 50%, rgba(239,68,68,.04) 0%, transparent 50%);
+    }
+
+    /* ============================================
+       SIDEBAR
+    ============================================ */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--white);
+      border-right: 1.5px solid var(--g200);
+      display: flex;
+      flex-direction: column;
+      padding: 1.75rem 1.25rem;
+      position: fixed;
+      height: 100vh;
+      z-index: 100;
+      box-shadow: var(--sh-md);
+    }
+
+    .sidebar-brand {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--font-head); font-size: 1.3rem; font-weight: 800;
+      letter-spacing: -.03em; color: var(--g900);
+      margin-bottom: 2.25rem;
+      padding: 0 .25rem;
+    }
+    .sidebar-brand em { font-style: normal; background: var(--grad-orange); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+    .sidebar-section-label {
+      font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--g400); padding: 0 .75rem; margin-bottom: .5rem; margin-top: 1.25rem;
+    }
+    .sidebar-section-label:first-of-type { margin-top: 0; }
+
+    .sidebar-menu { list-style: none; display: flex; flex-direction: column; gap: 2px; flex-grow: 1; }
+
+    .sidebar-menu a {
+      display: flex; align-items: center; gap: .85rem;
+      padding: .75rem .85rem; border-radius: var(--r-md);
+      font-size: .9rem; font-weight: 600; color: var(--g500);
+      transition: var(--t-base); position: relative;
+    }
+    .sidebar-menu a .menu-icon {
+      width: 32px; height: 32px; border-radius: var(--r-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; background: var(--g100); transition: var(--t-base);
+      flex-shrink: 0;
+    }
+    .sidebar-menu a:hover { color: var(--g800); background: var(--g50); }
+    .sidebar-menu a:hover .menu-icon { background: var(--orange-pale); }
+
+    .sidebar-menu li.active a {
+      color: var(--orange-deep); background: var(--orange-lite);
+    }
+    .sidebar-menu li.active a .menu-icon { background: var(--orange-pale); }
+    .sidebar-menu li.active a::before {
+      content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+      width: 3px; height: 60%; background: var(--orange);
+      border-radius: 0 var(--r-full) var(--r-full) 0;
+    }
+
+    .sidebar-badge {
+      margin-left: auto; background: var(--orange-pale); color: var(--orange-deep);
+      font-size: .68rem; font-weight: 700; padding: 2px 8px; border-radius: var(--r-full);
+    }
+
+    .sidebar-user {
+      margin-top: auto; padding: .9rem; border-radius: var(--r-lg);
+      background: var(--g50); border: 1.5px solid var(--g200);
+      display: flex; align-items: center; gap: .75rem;
+    }
+    .user-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--grad-orange);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-head); font-size: .9rem; font-weight: 800; color: #fff;
+      flex-shrink: 0;
+    }
+    .user-info { flex: 1; overflow: hidden; }
+    .user-info strong {
+      display: block; font-size: .85rem; font-weight: 700; color: var(--g800);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .user-info span { font-size: .72rem; color: var(--g400); }
+
+    .btn-logout {
+      display: flex; align-items: center; gap: .75rem;
+      padding: .75rem .85rem; border-radius: var(--r-md);
+      font-size: .9rem; font-weight: 600; color: var(--red-500); width: 100%;
+      transition: var(--t-base); margin-top: .25rem;
+    }
+    .btn-logout .menu-icon { background: rgba(239,68,68,.08); }
+    .btn-logout:hover { background: rgba(239,68,68,.07); }
+
+    /* ============================================
+       CONTENIDO PRINCIPAL
+    ============================================ */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex-grow: 1; position: relative; z-index: 1;
+      padding: 2.25rem 2.5rem;
+      max-width: calc(1400px + var(--sidebar-w));
+      min-height: 100vh;
+    }
+
+    /* ============================================
+       TOPBAR DEL MAIN
+    ============================================ */
+    .main-topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 2.25rem;
+    }
+    .main-topbar-left h1 {
+      font-family: var(--font-head); font-size: 1.6rem; font-weight: 800;
+      letter-spacing: -.02em; color: var(--g900); margin-bottom: .2rem;
+    }
+    .main-topbar-left p { font-size: .9rem; color: var(--g500); }
+
+    .topbar-right { display: flex; align-items: center; gap: .75rem; }
+
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--white); border: 1.5px solid var(--g200);
+      border-radius: var(--r-full); padding: 7px 15px;
+      font-size: .8rem; font-weight: 700; color: var(--g700);
+      box-shadow: var(--sh-sm);
+    }
+    .status-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--success); animation: pulseDot 2s ease-in-out infinite;
+    }
+    @keyframes pulseDot {
+      0%,100% { box-shadow: 0 0 0 0 rgba(16,185,129,.4); }
+      50%      { box-shadow: 0 0 0 5px rgba(16,185,129,0); }
+    }
+
+    .notif-btn {
+      width: 40px; height: 40px; border-radius: var(--r-md);
+      background: var(--white); border: 1.5px solid var(--g200);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--g500); position: relative;
+      transition: var(--t-base); box-shadow: var(--sh-sm);
+    }
+    .notif-btn:hover { border-color: var(--orange); color: var(--orange); }
+    .notif-badge {
+      position: absolute; top: -4px; right: -4px;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: var(--red-500); color: #fff;
+      font-size: .6rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      border: 2px solid #fdf6ef;
+    }
+
+    /* ============================================
+       MÉTRICAS
+    ============================================ */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .metric-card {
+      background: var(--white);
+      border: 1.5px solid var(--g200);
+      border-radius: var(--r-lg);
+      padding: 1.4rem 1.5rem;
+      position: relative; overflow: hidden;
+      box-shadow: var(--sh-sm);
+      transition: var(--t-base);
+    }
+    .metric-card:hover { box-shadow: var(--sh-md); transform: translateY(-2px); }
+
+    .metric-card-top {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+    .metric-icon {
+      width: 42px; height: 42px; border-radius: var(--r-md);
+      background: var(--orange-pale);
+      display: flex; align-items: center; justify-content: center; font-size: 1.15rem;
+    }
+    .metric-trend {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 10px; border-radius: var(--r-full);
+      font-size: .72rem; font-weight: 700;
+    }
+    .trend-up   { background: rgba(16,185,129,.1); color: #059669; }
+    .trend-flat { background: var(--g100); color: var(--g500); }
+
+    .metric-value {
+      font-family: var(--font-head); font-size: 2rem; font-weight: 800;
+      color: var(--g900); letter-spacing: -.03em; margin-bottom: .25rem;
+    }
+    .metric-label { font-size: .82rem; color: var(--g500); font-weight: 500; }
+
+    /* acento naranja en la primera tarjeta */
+    .metric-card.featured {
+      background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+      border-color: rgba(249,115,22,.25);
+    }
+    .metric-card.featured .metric-value { color: var(--orange-deep); }
+
+    /* ============================================
+       GRID INFERIOR
+    ============================================ */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 1.5rem;
+    }
+
+    .panel {
+      background: var(--white);
+      border: 1.5px solid var(--g200);
+      border-radius: var(--r-lg);
+      padding: 1.5rem 1.75rem;
+      box-shadow: var(--sh-sm);
+    }
+
+    .panel-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 1.25rem;
+    }
+    .panel-head h3 {
+      font-family: var(--font-head); font-size: 1rem; font-weight: 700; color: var(--g900);
+    }
+    .panel-head-link {
+      font-size: .78rem; font-weight: 700; color: var(--orange);
+      transition: var(--t-base);
+    }
+    .panel-head-link:hover { opacity: .75; }
+
+    /* TABLA DE TRANSACCIONES */
+    .tx-empty {
+      border: 1.5px dashed var(--g200);
+      border-radius: var(--r-md);
+      padding: 3rem 2rem; text-align: center;
+    }
+    .tx-empty-icon { font-size: 2.5rem; margin-bottom: .75rem; }
+    .tx-empty p { font-size: .88rem; color: var(--g400); line-height: 1.6; }
+
+    /* QR PANEL */
+    .qr-body {
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1rem;
+    }
+    .qr-frame {
+      width: 160px; height: 160px;
+      background: var(--white);
+      border: 2px solid var(--g200);
+      border-radius: var(--r-lg);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3.5rem;
+      box-shadow: 0 0 0 6px var(--orange-pale), var(--sh-md);
+      position: relative; overflow: hidden;
+    }
+    .qr-frame::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at center, rgba(249,115,22,.06), transparent 70%);
+    }
+    .qr-label { font-family: var(--font-head); font-size: .95rem; font-weight: 700; color: var(--g800); }
+    .qr-sub { font-size: .78rem; color: var(--g400); line-height: 1.5; max-width: 220px; }
+    .btn-qr-download {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--grad-orange); color: #fff;
+      padding: 10px 20px; border-radius: var(--r-full);
+      font-size: .82rem; font-weight: 700;
+      box-shadow: var(--sh-orange); transition: var(--t-base);
+      margin-top: .25rem;
+    }
+    .btn-qr-download:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(249,115,22,.4); }
+
+    /* ACCIONES RÁPIDAS */
+    .quick-actions { display: flex; flex-direction: column; gap: .65rem; margin-top: .5rem; }
+    .qa-btn {
+      display: flex; align-items: center; gap: .9rem;
+      padding: .85rem 1rem; border-radius: var(--r-md);
+      background: var(--g50); border: 1.5px solid var(--g200);
+      font-size: .88rem; font-weight: 600; color: var(--g700);
+      transition: var(--t-base); text-align: left;
+    }
+    .qa-btn .qa-icon {
+      width: 34px; height: 34px; border-radius: var(--r-sm);
+      background: var(--orange-pale); display: flex; align-items: center; justify-content: center;
+      font-size: .95rem; flex-shrink: 0;
+    }
+    .qa-btn:hover { border-color: rgba(249,115,22,.35); background: var(--orange-lite); color: var(--orange-deep); }
+
+    /* ONBOARDING BANNER (visible solo si cuenta nueva) */
+    .onboarding-banner {
+      background: linear-gradient(135deg, #fff7ed, #ffedd5);
+      border: 1.5px solid rgba(249,115,22,.25);
+      border-radius: var(--r-lg);
+      padding: 1.25rem 1.5rem;
+      display: flex; align-items: center; gap: 1.25rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--sh-sm);
+    }
+    .ob-icon { font-size: 2rem; flex-shrink: 0; }
+    .ob-text { flex: 1; }
+    .ob-text strong { display: block; font-family: var(--font-head); font-weight: 700; color: var(--g900); margin-bottom: .2rem; }
+    .ob-text p { font-size: .83rem; color: var(--g600); }
+    .ob-cta {
+      background: var(--grad-orange); color: #fff;
+      padding: 9px 18px; border-radius: var(--r-full);
+      font-size: .82rem; font-weight: 700; white-space: nowrap;
+      box-shadow: var(--sh-orange); transition: var(--t-base);
+    }
+    .ob-cta:hover { transform: translateY(-1px); }
+    .ob-dismiss {
+      width: 28px; height: 28px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--g400); flex-shrink: 0; transition: var(--t-base); font-size: .9rem;
+    }
+    .ob-dismiss:hover { background: var(--orange-pale); color: var(--orange); }
+
+    /* TOAST */
+    .toast-container {
+      position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      z-index: 3000; display: flex; flex-direction: column; gap: 10px; align-items: center;
+    }
+    .toast {
+      display: flex; align-items: center; gap: 10px;
+      padding: 13px 24px; border-radius: var(--r-full);
+      font-size: .85rem; font-weight: 700; color: #fff;
+      box-shadow: 0 10px 40px rgba(0,0,0,.2);
+      opacity: 0; transform: translateY(12px);
+      transition: opacity .3s ease, transform .3s ease;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast-success { background: linear-gradient(135deg, #22c55e, #16a34a); }
+    .toast-error   { background: linear-gradient(135deg, #ef4444, #dc2626); }
+    .toast-info    { background: var(--grad-orange); }
+
+    /* SKELETON LOADER */
+    .skeleton {
+      background: linear-gradient(90deg, var(--g100) 25%, var(--g200) 50%, var(--g100) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+      border-radius: var(--r-sm);
+    }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+    /* RESPONSIVE */
+    @media (max-width: 1100px) {
+      .dashboard-grid { grid-template-columns: 1fr; }
+      .metrics-grid   { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); transition: transform .3s ease; }
+      .sidebar.open { transform: translateX(0); }
+      .main { margin-left: 0; padding: 1.5rem; }
+      .metrics-grid { grid-template-columns: 1fr; }
+      .main-topbar { flex-wrap: wrap; gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fondo ambiental -->
+  <div class="page-bg" aria-hidden="true"></div>
+
+  
+
+<!-- ============================================
+       SIDEBAR
+  ============================================ -->
+  <nav class="sidebar" id="sidebar">
+    <a href="#" class="sidebar-brand">
+      <svg width="30" height="30" viewBox="0 0 36 36" fill="none">
+        <rect width="36" height="36" rx="10" fill="url(#sbGrad)"/>
+        <path d="M9 18.5L14.5 24L27 12" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs>
+          <linearGradient id="sbGrad" x1="0" y1="0" x2="36" y2="36">
+            <stop stop-color="#f97316"/><stop offset="1" stop-color="#ef4444"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <span>Calda<em>Pay</em></span>
+    </a>
+
+    <span class="sidebar-section-label">Principal</span>
+    <ul class="sidebar-menu">
+      <li class="active">
+        <a href="dashboard.html">
+          <span class="menu-icon">📊</span>
+          <span>Resumen</span>
+        </a>
+      </li>
+      <li>
+        <a href="products.html">
+          <span class="menu-icon">📦</span>
+          <span>Productos</span>
+          <span class="sidebar-badge">0</span>
+        </a>
+      </li>
+      <li>
+        <a href="#">
+          <span class="menu-icon">💼</span>
+          <span>Ventas</span>
+        </a>
+      </li>
+      <li>
+        <a href="#">
+          <span class="menu-icon">🛵</span>
+          <span>Entregas</span>
+        </a>
+      </li>
+    </ul>
+
+    <span class="sidebar-section-label">Cuenta</span>
+    <ul class="sidebar-menu">
+      <li>
+        <a href="store-profile.html">
+          <span class="menu-icon">🏪</span>
+          <span>Mi Tienda</span>
+        </a>
+      </li>
+      <li>
+        <a href="#">
+          <span class="menu-icon">⚙️</span>
+          <span>Configuración</span>
+        </a>
+      </li>
+    </ul>
+
+    <!-- Usuario en sesión -->
+    <div class="sidebar-user">
+      <div class="user-avatar" id="userAvatarInitial">?</div>
+      <div class="user-info">
+        <strong id="sidebarUserName">Cargando...</strong>
+        <span>Comerciante</span>
+      </div>
+    </div>
+
+    <button class="btn-logout" id="btnLogout">
+      <span class="menu-icon">🚪</span>
+      <span>Cerrar Sesión</span>
+    </button>
+  </nav>
+
+
+
+
+
+
+
+
+
+
+  <!-- ============================================
+       CONTENIDO PRINCIPAL
+  ============================================ -->
+  <main class="main">
+
+    <!-- TOPBAR -->
+    <header class="main-topbar">
+      <div class="main-topbar-left">
+        <h1>¡Hola, <span id="welcomeName">...</span>! 👋</h1>
+        <p id="welcomeDate">Cargando...</p>
+      </div>
+      <div class="topbar-right">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          Ecosistema Conectado
+        </div>
+        <button class="notif-btn" aria-label="Notificaciones">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="notif-badge">3</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- BANNER ONBOARDING (bienvenida primera vez) -->
+    <div class="onboarding-banner" id="onboardingBanner">
+      <span class="ob-icon">🎉</span>
+      <div class="ob-text">
+        <strong>¡Tu cuenta está lista! Empieza a vender hoy mismo.</strong>
+        <p>Agrega tu primer producto y comienza a recibir pedidos desde el ecosistema CALDAPAY.</p>
+      </div>
+      <a href="products.html" class="ob-cta">Agregar producto</a>
+      <button class="ob-dismiss" id="dismissBanner" aria-label="Cerrar">✕</button>
+    </div>
+
+    <!-- MÉTRICAS -->
+    <section class="metrics-grid">
+      <div class="metric-card featured">
+        <div class="metric-card-top">
+          <div class="metric-icon">💰</div>
+          <span class="metric-trend trend-flat">— Hoy</span>
+        </div>
+        <div class="metric-value">$0.00</div>
+        <div class="metric-label">Ventas del Día</div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-card-top">
+          <div class="metric-icon">🛍️</div>
+          <span class="metric-trend trend-flat">Sin pedidos</span>
+        </div>
+        <div class="metric-value">0</div>
+        <div class="metric-label">Órdenes Recibidas</div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-card-top">
+          <div class="metric-icon">🏦</div>
+          <span class="metric-trend trend-up">▲ Listo</span>
+        </div>
+        <div class="metric-value">$0.00</div>
+        <div class="metric-label">Balance Disponible</div>
+      </div>
+    </section>
+
+    <!-- GRID INFERIOR -->
+    <div class="dashboard-grid">
+
+      <!-- TRANSACCIONES -->
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Últimas Transacciones</h3>
+          <a href="#" class="panel-head-link">Ver todas →</a>
+        </div>
+        <div class="tx-empty">
+          <div class="tx-empty-icon">📭</div>
+          <p>Aún no tienes transacciones.<br/>Los pagos que recibas de tus clientes aparecerán aquí en tiempo real.</p>
+        </div>
+      </div>
+
+      <!-- COLUMNA DERECHA -->
+      <div style="display:flex;flex-direction:column;gap:1.25rem;">
+
+        <!-- QR DE COBRO -->
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Tu Código QR</h3>
+          </div>
+          <div class="qr-body">
+            <div class="qr-frame">📱</div>
+            <div class="qr-label">Cobro CaldaPay</div>
+            <p class="qr-sub">Tus clientes escanean este código para pagarte al instante desde cualquier dispositivo.</p>
+            <button class="btn-qr-download">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar QR
+            </button>
+          </div>
+        </div>
+
+        <!-- ACCIONES RÁPIDAS -->
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Acciones rápidas</h3>
+          </div>
+          <div class="quick-actions">
+            <button class="qa-btn">
+              <span class="qa-icon">➕</span>
+              <span>Agregar producto</span>
+            </button>
+            <button class="qa-btn">
+              <span class="qa-icon">📢</span>
+              <span>Crear promoción</span>
+            </button>
+            <button class="qa-btn">
+              <span class="qa-icon">📊</span>
+              <span>Ver reporte del mes</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- TOASTS -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
